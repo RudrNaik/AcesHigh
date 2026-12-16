@@ -1,8 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import "tailwindcss";
 
-/* we can make themes by remapping the tailwind cyan-* to new colors and recolor the whole UI instead of having to go through and redo colors en masse. 
-Use literal hex values (not var(--color-yellow-*)) because Tailwind only emits theme variables that are referenced by used classes.
+/* We can make themes by remapping the tailwind cyan-* to new colors and recolor the whole UI instead of having to go through and redo colors en masse. Kinda a hackjob solution for the theme selector. Shoulda just used better CSS.
+
+Use the literal hex values (not var(--color-yellow-*)) or anything like that when changing colors.
 
 Themes are selected from the HTML on index.html, as and are all declared here for what they change.*/
 
@@ -84,7 +85,7 @@ Themes are selected from the HTML on index.html, as and are all declared here fo
   --ah-surface-border: #46612b;
 }
 
-/* Axe and Hammercore */
+/* Axe and Hammercore (Either scrap this or adjust it to look better) */
 [data-theme="Garm"] {
   --color-cyan-50: #fffbe0;
   --color-cyan-100: #fff3a3;
@@ -135,7 +136,7 @@ Themes are selected from the HTML on index.html, as and are all declared here fo
   --ah-surface-border: #f5cc12;
 }
 
-/* Dataswallow cream-core */
+/* Dataswallow cream-core (make the cream background darker? Feels too bright rn) */
 [data-theme="DataSwallow"] {
   --color-cyan-50: #efefdf;
   --color-cyan-100: #000100;
@@ -279,12 +280,12 @@ select.select-themed::-ms-expand {
   display: none;
 }
 
-/* Base class to apply the glitch effect */
+/* Base class to apply the glitch effect. Stolen from CALLICOM*/
 .glitch-distort {
   animation: distort-subtle 5s ease infinite;
 }
 
-/* Glitch effect */
+/* Glitch effect, also stolen from CALLICOM*/
 @keyframes distort-subtle {
   0%, 24%, 30%, 74%, 80%, 100% {
     text-shadow: none;
