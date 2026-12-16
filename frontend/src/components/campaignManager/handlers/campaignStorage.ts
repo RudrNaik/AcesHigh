@@ -107,7 +107,6 @@ function pruneToShape<T>(data: unknown, shape: T): T {
     return structuredClone(shape);
   }
 
-  // Arrays
   if (Array.isArray(shape)) {
     if (!Array.isArray(data)) {
       return structuredClone(shape);
@@ -120,14 +119,12 @@ function pruneToShape<T>(data: unknown, shape: T): T {
     return data.map((item) => pruneToShape(item, shape[0])) as T;
   }
 
-  // Primitives
   if (typeof shape !== "object") {
     return typeof data === typeof shape
       ? (data as T)
       : structuredClone(shape);
   }
 
-  // Objects
   const result: any = {};
 
   for (const key of Object.keys(shape as object)) {
@@ -145,7 +142,7 @@ export function sanitizeCampaign(
 ): CampaignData {
   const schema = createDefaultCampaign();
 
-  // Preserve imported campaign id
+  // here to keep imported campaign id
   schema.id = "";
 
   return pruneToShape(campaign, schema);

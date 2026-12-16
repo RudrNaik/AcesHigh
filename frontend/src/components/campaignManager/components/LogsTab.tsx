@@ -5,7 +5,6 @@ interface Props {
 }
 
 function LogsTab({
-  //campaign,
 }: Props) {
   return (
     <div className="border p-4">
